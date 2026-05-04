@@ -1,0 +1,7 @@
+[
+  { "label": "15% en jeans", "weight": 30 },
+  { "label": "10% en chaquetas", "weight": 25 },
+  { "label": "20% segunda prenda", "weight": 20 },
+  { "label": "Accesorio gratis", "weight": 15 },
+  { "label": "Premio sorpresa", "weight": 10 }
+]

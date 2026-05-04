@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>Selector QR · NINA</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Inter, "Helvetica Neue", Arial, sans-serif;
+        color: #0a0a0a;
+        background: #f4f4f4;
+        min-height: 100dvh;
+        display: flex;
+        justify-content: center;
+        padding: 16px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .app {
+        width: 100%;
+        max-width: 520px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 20px;
+        background: #0a0a0a;
+        color: #fff;
+        border-radius: 14px;
+      }
+      .logo {
+        height: 32px;
+        width: auto;
+        object-fit: contain;
+        filter: brightness(0) invert(1);
+      }
+      .heading {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: rgba(255, 255, 255, 0.65);
+        font-weight: 700;
+      }
+
+      .picker {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        background: #0a0a0a;
+        border-radius: 14px;
+        padding: 6px;
+      }
+      .picker button {
+        appearance: none;
+        background: transparent;
+        border: none;
+        color: #888;
+        padding: 14px 6px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+        line-height: 1.15;
+      }
+      .picker button:hover {
+        color: #fff;
+      }
+      .picker button.active {
+        background: #fff;
+        color: #0a0a0a;
+      }
+      .picker button small {
+        display: block;
+        font-size: 10px;
+        font-weight: 600;
+        opacity: 0.7;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-top: 2px;
+      }
+
+      .card {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+        padding: 22px 20px 26px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+      .pill {
+        display: inline-block;
+        padding: 6px 16px;
+        background: #0a0a0a;
+        color: #fff;
+        border-radius: 999px;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin: 0;
+      }
+      .headline {
+        font-size: clamp(22px, 5vw, 28px);
+        font-weight: 900;
+        margin: 0;
+        line-height: 1.1;
+        text-align: center;
+      }
+      .lead {
+        margin: 0;
+        font-size: 14px;
+        color: #555;
+        text-align: center;
+        max-width: 360px;
+      }
+      .qr-wrap {
+        background: #fff;
+        border: 6px solid #0a0a0a;
+        border-radius: 18px;
+        padding: 12px;
+        margin-top: 4px;
+      }
+      .qr {
+        display: block;
+        width: clamp(240px, 70vw, 380px);
+        height: clamp(240px, 70vw, 380px);
+      }
+      .url {
+        font-family: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Consolas,
+          monospace;
+        font-size: 13px;
+        color: #777;
+        margin: 0;
+        word-break: break-all;
+      }
+
+      .hint {
+        font-size: 11px;
+        color: #999;
+        text-align: center;
+        margin: 0 8px 6px;
+      }
+
+      @media (min-width: 720px) {
+        .qr { width: 380px; height: 380px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <img
+          class="logo"
+          src="https://cdn.shopify.com/s/files/1/0711/0259/5285/files/image_53.png?v=1774554680"
+          alt="NINA"
+        />
+        <span class="heading">Ruleta · Selector QR</span>
+      </header>
+
+      <p class="hint">
+        Toca la cantidad de prendas que compró el cliente y muéstrale el QR.
+      </p>
+
+      <nav class="picker" role="tablist">
+        <button type="button" data-w="2" class="active">
+          2 prendas
+          <small>Ruleta básica</small>
+        </button>
+        <button type="button" data-w="3">
+          3 prendas
+          <small>Ruleta media</small>
+        </button>
+        <button type="button" data-w="4">
+          4 o más
+          <small>Ruleta premium</small>
+        </button>
+      </nav>
+
+      <section class="card">
+        <span class="pill" id="pillText">Compra 2 prendas</span>
+        <h1 class="headline" id="headlineText">Escanea y gira la ruleta</h1>
+        <p class="lead" id="leadText">
+          Apunta tu cámara al código para participar.
+        </p>
+        <div class="qr-wrap">
+          <img class="qr" id="qrImg" src="/qr-2.png" alt="QR ruleta 2 prendas" />
+        </div>
+        <p class="url" id="urlText">ruleta-nina.pages.dev/?w=2</p>
+      </section>
+    </div>
+
+    <script>
+      const LABELS = {
+        "2": { pill: "Compra 2 prendas", lead: "Apunta tu cámara para girar la ruleta básica." },
+        "3": { pill: "Compra 3 prendas", lead: "Apunta tu cámara para girar la ruleta media." },
+        "4": { pill: "Compra 4 o más", lead: "Apunta tu cámara para girar la ruleta premium." },
+      };
+
+      const buttons = document.querySelectorAll(".picker [data-w]");
+      const pill = document.getElementById("pillText");
+      const lead = document.getElementById("leadText");
+      const img = document.getElementById("qrImg");
+      const url = document.getElementById("urlText");
+
+      function select(w) {
+        const meta = LABELS[w];
+        if (!meta) return;
+        buttons.forEach((b) => {
+          b.classList.toggle("active", b.dataset.w === w);
+        });
+        pill.textContent = meta.pill;
+        lead.textContent = meta.lead;
+        img.src = "/qr-" + w + ".png";
+        img.alt = "QR ruleta " + w + " prendas";
+        url.textContent = "ruleta-nina.pages.dev/?w=" + w;
+        try {
+          history.replaceState(null, "", "/qr?w=" + w);
+        } catch {}
+      }
+
+      buttons.forEach((b) => {
+        b.addEventListener("click", () => select(b.dataset.w));
+      });
+
+      // Permitir abrir directamente con ?w=2 / ?w=3 / ?w=4
+      const initial = new URLSearchParams(location.search).get("w");
+      if (initial && LABELS[initial]) select(initial);
+    </script>
+  </body>
+</html>

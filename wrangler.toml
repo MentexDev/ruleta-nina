@@ -1,0 +1,23 @@
+name = "ruleta-nina"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "dist"
+
+# --- Base de datos D1 -----------------------------------------------------
+# 1) Crea la BD una sola vez:   wrangler d1 create ruleta-nina
+# 2) Pega aquí el database_id que devuelve Cloudflare
+# 3) Inicializa el esquema:     npm run db:init:remote
+[[d1_databases]]
+binding = "DB"
+database_name = "ruleta-nina"
+database_id = "1ed61216-0e0e-4463-aadd-066e46ce72cc"
+
+# --- Variables de entorno -------------------------------------------------
+# Configura los siguientes valores en Cloudflare Pages > Settings >
+# Variables and Secrets (NO aquí, para que no queden en el repo):
+#
+#   ADMIN_PASSWORD   → Secret    (clave del panel /admin)
+#   RESEND_API_KEY   → Secret    (API key de https://resend.com)
+#
+# EMAIL_FROM puede ir como Variable normal (no es sensible) o aquí:
+[vars]
+EMAIL_FROM = "Ruleta NINA <info@nina.com.co>"

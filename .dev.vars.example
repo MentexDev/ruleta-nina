@@ -1,0 +1,7 @@
+# Copia este archivo a .dev.vars (gitignored) y rellena los valores
+# para probar el envío de correos en local con `wrangler pages dev`.
+# En producción, estos secrets se configuran desde el dashboard de
+# Cloudflare Pages, no aquí.
+
+RESEND_API_KEY="re_xxxxxxxxxxxxxxxxxxxxxxxx"
+EMAIL_FROM="Ruleta NINA <onboarding@resend.dev>"
